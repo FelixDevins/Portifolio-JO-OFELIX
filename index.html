@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>João Victor Felix | Portfólio Dev</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #38bdf8, #0284c7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #38bdf8;
+            transition: width .3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .study-badge {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #0284c7;
+        }
+
+        .skill-card {
+            transition: all 0.3s ease;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+
+        .method-card {
+            border-left: 4px solid #38bdf8;
+        }
+
+        .btn-drive {
+            background: #4285F4; /* Cor oficial Google Drive */
+            box-shadow: 0 4px 14px 0 rgba(66, 133, 244, 0.39);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Navegação -->
+    <nav class="fixed w-full z-50 glass-card">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <span class="font-heading text-xl font-800 tracking-tighter">JOÃO<span class="text-sky-500">FELIX</span></span>
+            <div class="hidden md:flex space-x-8 font-semibold text-sm uppercase tracking-wider">
+                <a href="#inicio" class="nav-link hover:text-sky-500 transition">Início</a>
+                <a href="#sobre" class="nav-link hover:text-sky-500 transition">Sobre</a>
+                <a href="#metodologia" class="nav-link hover:text-sky-500 transition">Estudo</a>
+                <a href="#projetos" class="nav-link hover:text-sky-500 transition">Projetos</a>
+                <a href="#skills" class="nav-link hover:text-sky-500 transition">Habilidades</a>
+                <a href="#contato" class="bg-sky-500 text-white px-5 py-2 rounded-full hover:bg-sky-600 transition">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="pt-32 pb-20 px-6">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1">
+                <span class="text-sky-500 font-bold tracking-widest uppercase text-sm">Desenvolvedor Trainee | Buscando Oportunidades</span>
+                <h1 class="font-heading text-4xl md:text-6xl font-800 mt-4 leading-tight">
+                    Engenheiro de <br><span class="gradient-text">Software Cursando</span>
+                </h1>
+                <p class="text-slate-600 mt-6 text-lg leading-relaxed max-w-lg">
+                    Construindo uma base sólida em programação com transparência e foco. Unindo liderança operacional à paixão pela tecnologia.
+                </p>
+                <div class="flex gap-4 mt-10">
+                    <a href="#projetos" class="bg-slate-900 text-white px-8 py-4 rounded-xl font-bold hover:scale-105 transition shadow-xl shadow-slate-200">Ver Projetos</a>
+                    <a href="#contato" class="border-2 border-slate-200 px-8 py-4 rounded-xl font-bold hover:bg-slate-100 transition">Falar com João</a>
+                </div>
+            </div>
+            <div class="order-1 md:order-2 flex justify-center">
+                <input type="file" id="photo-upload" class="hidden" accept="image/*">
+                <div class="relative w-64 h-64 md:w-80 md:h-80 cursor-pointer group" onclick="document.getElementById('photo-upload').click()">
+                    <div class="absolute inset-0 bg-sky-500 rounded-3xl rotate-6 opacity-20 group-hover:rotate-12 transition-transform"></div>
+                    <!-- CAMINHO DA IMAGEM AJUSTADO -->
+                    <img id="profile-img" src="/PORTIFOLIO/img/PROFILEPERFI.jpeg" alt="João Victor Felix" class="relative rounded-3xl object-cover w-full h-full shadow-2xl border-4 border-white">
+                    <div class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg text-sky-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mim -->
+    <section id="sobre" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="font-heading text-3xl font-800 mb-8">Sinceridade e <span class="text-sky-500">Evolução</span></h2>
+            <p class="text-slate-600 text-lg leading-relaxed mb-6">
+                Como <strong>Supervisor Operacional</strong> na Santana Lima, aprendi o valor da honestidade nos processos. Trago essa mesma transparência para minha jornada como desenvolvedor.
+            </p>
+            <p class="text-slate-600 text-lg leading-relaxed">
+                Não domino tudo ainda, mas domino a arte de aprender. Atualmente foco em consolidar meus conhecimentos em <strong>HTML e CSS</strong>, enquanto mergulho na lógica do <strong>JavaScript</strong> e nos fundamentos de <strong>Java</strong> na Estácio.
+            </p>
+        </div>
+    </section>
+
+    <!-- Metodologia de Estudo -->
+    <section id="metodologia" class="py-20 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="font-heading text-3xl font-800 italic">Como eu <span class="text-sky-500">Aprendo</span></h2>
+                <p class="text-slate-500 mt-2">Utilizando o que há de mais moderno para acelerar o meu desenvolvimento.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="method-card p-8 bg-white rounded-2xl shadow-sm">
+                    <div class="w-12 h-12 bg-sky-100 rounded-lg flex items-center justify-center text-sky-600 mb-6">
+                        <i class="fas fa-robot text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-800 mb-4">Apoio de IAs (Inteligência Artificial)</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Utilizo IAs generativas como copilotos no meu aprendizado. Elas me ajudam a entender erros de sintaxe, explicar conceitos complexos de POO e sugerir refatorações, permitindo que eu aprenda mais rápido e com exemplos práticos.
+                    </p>
+                </div>
+                <div class="method-card p-8 bg-white rounded-2xl shadow-sm">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-600 mb-6">
+                        <i class="fas fa-code-branch text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-800 mb-4">Bibliotecas Open Source</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Acredito em não "reinventar a roda". Estudo códigos de bibliotecas abertas para entender padrões de projeto reais, aprendendo como grandes desenvolvedores estruturam softwares que milhões de pessoas utilizam.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projetos -->
+    <section id="projetos" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+                <div>
+                    <h2 class="font-heading text-4xl font-800">Meus <span class="text-sky-500">Estudos Práticos</span></h2>
+                    <p class="text-slate-500 mt-2">Abaixo alguns destaques e o acesso ao meu repositório completo.</p>
+                </div>
+                <!-- BOTAO DRIVE EM DESTAQUE -->
+                <a href="https://drive.google.com/drive/folders/1KLf36EWKJKPfCc2K87NV2quOQdtcdXf-?usp=sharing" target="_blank" class="btn-drive text-white px-6 py-3 rounded-xl font-bold flex items-center gap-3 hover:scale-105 transition-transform">
+                    <i class="fab fa-google-drive text-xl"></i>
+                    ACEDER AO MEU DRIVE DE PROJETOS
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Projeto 1 -->
+                <div class="project-card group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 border border-slate-100">
+                    <div class="h-48 bg-slate-200 relative">
+                        <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                            <i class="fas fa-laptop-code text-5xl"></i>
+                        </div>
+                        <div class="project-overlay absolute inset-0 bg-sky-600/90 opacity-0 transition-opacity flex flex-col items-center justify-center p-6 text-white text-center">
+                            <p class="text-sm font-medium mb-4">Criação de sites responsivos focando em semântica e acessibilidade.</p>
+                            <a href="#" class="bg-white text-sky-600 px-4 py-2 rounded-lg text-xs font-bold uppercase">Ver no Drive</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sky-500 text-[10px] font-800 uppercase tracking-widest">Conhecimento Avançado</span>
+                        <h3 class="font-heading text-xl font-800 mt-2">Landing Pages Modernas</h3>
+                        <div class="flex gap-2 mt-4">
+                            <span class="text-[10px] bg-slate-100 px-2 py-1 rounded font-bold">HTML5</span>
+                            <span class="text-[10px] bg-slate-100 px-2 py-1 rounded font-bold">CSS3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 2 -->
+                <div class="project-card group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 border border-slate-100">
+                    <div class="h-48 bg-slate-200 relative">
+                        <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                            <i class="fas fa-terminal text-5xl"></i>
+                        </div>
+                        <div class="project-overlay absolute inset-0 bg-sky-600/90 opacity-0 transition-opacity flex flex-col items-center justify-center p-6 text-white text-center">
+                            <p class="text-sm font-medium mb-4">Primeiros passos com lógica de programação e automações simples.</p>
+                            <a href="#" class="bg-white text-sky-600 px-4 py-2 rounded-lg text-xs font-bold uppercase">Ver no Drive</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sky-500 text-[10px] font-800 uppercase tracking-widest">Noções de Programação</span>
+                        <h3 class="font-heading text-xl font-800 mt-2">Scripts em Python</h3>
+                        <div class="flex gap-2 mt-4">
+                            <span class="text-[10px] bg-slate-100 px-2 py-1 rounded font-bold">Python</span>
+                            <span class="text-[10px] bg-slate-100 px-2 py-1 rounded font-bold">Lógica</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 3 -->
+                <div class="project-card group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 border border-slate-100">
+                    <div class="h-48 bg-slate-200 relative">
+                        <div class="absolute inset-0 flex items-center justify-center text-slate-400">
+                            <i class="fas fa-coffee text-5xl"></i>
+                        </div>
+                        <div class="project-overlay absolute inset-0 bg-sky-600/90 opacity-0 transition-opacity flex flex-col items-center justify-center p-6 text-white text-center">
+                            <p class="text-sm font-medium mb-4">Exercícios de POO (Herança, Polimorfismo) aplicados em Java.</p>
+                            <a href="#" class="bg-white text-sky-600 px-4 py-2 rounded-lg text-xs font-bold uppercase">Ver no Drive</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sky-500 text-[10px] font-800 uppercase tracking-widest">Em Aprendizado</span>
+                        <h3 class="font-heading text-xl font-800 mt-2">Fundamentos de POO</h3>
+                        <div class="flex gap-2 mt-4">
+                            <span class="text-[10px] bg-slate-100 px-2 py-1 rounded font-bold">Java</span>
+                            <span class="text-[10px] bg-slate-100 px-2 py-1 rounded font-bold">POO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Estudando -->
+    <section id="skills" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h2 class="font-heading text-4xl font-800 mb-12">Nível de <span class="text-sky-400">Conhecimento</span></h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-16">
+                <div class="skill-card p-6 bg-slate-800 rounded-2xl border border-slate-700">
+                    <i class="fab fa-html5 text-3xl mb-3 text-orange-500"></i>
+                    <h4 class="font-bold text-sm">HTML</h4>
+                    <p class="text-[10px] text-sky-400 font-bold mt-1 uppercase">Avançado</p>
+                </div>
+                <div class="skill-card p-6 bg-slate-800 rounded-2xl border border-slate-700">
+                    <i class="fab fa-css3-alt text-3xl mb-3 text-blue-500"></i>
+                    <h4 class="font-bold text-sm">CSS</h4>
+                    <p class="text-[10px] text-sky-400 font-bold mt-1 uppercase">Intermediário</p>
+                </div>
+                <div class="skill-card p-6 bg-slate-800 rounded-2xl border border-slate-700">
+                    <i class="fab fa-js text-3xl mb-3 text-yellow-400"></i>
+                    <h4 class="font-bold text-sm">JavaScript</h4>
+                    <p class="text-[10px] text-slate-400 font-bold mt-1 uppercase tracking-tighter">Estudando / Aplicando</p>
+                </div>
+                <div class="skill-card p-6 bg-slate-800 rounded-2xl border border-slate-700">
+                    <i class="fab fa-java text-3xl mb-3 text-red-400"></i>
+                    <h4 class="font-bold text-sm">Java</h4>
+                    <p class="text-[10px] text-slate-400 font-bold mt-1 uppercase">POO (Estudando)</p>
+                </div>
+                <div class="skill-card p-6 bg-slate-800 rounded-2xl border border-slate-700">
+                    <i class="fab fa-python text-3xl mb-3 text-yellow-600"></i>
+                    <h4 class="font-bold text-sm">Python</h4>
+                    <p class="text-[10px] text-slate-400 font-bold mt-1 uppercase">Noção Básica</p>
+                </div>
+                <div class="skill-card p-6 bg-slate-800 rounded-2xl border border-slate-700">
+                    <i class="fab fa-react text-3xl mb-3 text-sky-400"></i>
+                    <h4 class="font-bold text-sm">React</h4>
+                    <p class="text-[10px] text-slate-500 font-bold mt-1 uppercase tracking-tighter">Pouco Conhecimento</p>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <h3 class="font-heading text-xl font-700 mb-6 flex items-center justify-center gap-3">
+                    <span class="h-[1px] w-12 bg-slate-700"></span>
+                    MEUS ESTUDOS ATUAIS
+                    <span class="h-[1px] w-12 bg-slate-700"></span>
+                </h3>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="study-badge px-6 py-3 rounded-xl font-semibold text-sm">Lógica de Programação Pura</span>
+                    <span class="study-badge px-6 py-3 rounded-xl font-semibold text-sm">Programação Orientada a Objetos (Java)</span>
+                    <span class="study-badge px-6 py-3 rounded-xl font-semibold text-sm">Manipulação do DOM (JavaScript)</span>
+                    <span class="study-badge px-6 py-3 rounded-xl font-semibold text-sm">CSS Flexbox e Grid Layout</span>
+                    <span class="study-badge px-6 py-3 rounded-xl font-semibold text-sm">Estruturas de Dados Básicas</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto glass-card p-12 rounded-3xl text-center">
+            <h2 class="font-heading text-4xl font-800 mb-6">Vamos <span class="gradient-text">Evoluir Juntos?</span></h2>
+            <p class="text-slate-600 mb-10">Busco minha primeira oportunidade para aplicar o que venho estudando com muita dedicação.</p>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <a href="mailto:joaofelixdeveloper@gmail.com" class="flex items-center justify-center gap-3 bg-slate-900 text-white px-8 py-4 rounded-xl hover:bg-slate-800 transition">
+                    <i class="fas fa-envelope"></i> joaofelixdeveloper@gmail.com
+                </a>
+                <a href="https://wa.me/5531999203545" target="_blank" class="flex items-center justify-center gap-3 bg-emerald-500 text-white px-8 py-4 rounded-xl hover:bg-emerald-600 transition">
+                    <i class="fab fa-whatsapp"></i> (31) 99920-3545
+                </a>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-slate-200 text-slate-400 text-sm">
+                Belo Horizonte / Congonhas - MG
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center text-slate-400 text-sm">
+        &copy; 2025 João Victor Felix | Engenheiro de Software em Formação.
+    </footer>
+
+    <script>
+        // Lógica para carregar foto local no portfólio
+        document.getElementById('photo-upload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('profile-img').src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
